@@ -1,15 +1,35 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Alster";
 }
 
 @model IEnumerable<Product>
 
-<h1>Products</h1>
-@foreach (var product in Model)
-{
-    <div>
-        <h2>@product.Name</h2>
-        <img src="@product.ImageUrl" alt="@product.Name" />
-        <p>@product.Description</p>
+<section class="hero">
+    <div class="container">
+        <div>
+            <p>Handgjorda trämodeller</p>
+            <h1>Skepp som väcker fantasin till liv</h1>
+            <p>
+                Utforska vår samling av detaljrika träskepp.
+            </p>
+            <a href="#alster-lista">UTFORSKA ALSTER &rarr;</a>
+        </div>
     </div>
-}
+</section>
+
+<section id="alster-lista" class="container">
+    <h2>VÅRA ALSTER</h2>
+
+    <div>
+        @foreach (var product in Model)
+        {
+            <article>
+                <img src="~/@product.ImageUrl" alt="@product.Name" />
+                <div>
+                    <h3>@product.Name</h3>
+                    <p>@product.Description</p>
+                </div>
+            </article>
+        }
+    </div>
+</section>
