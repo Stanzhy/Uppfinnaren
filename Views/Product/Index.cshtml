@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@model IEnumerable<Product>
+
+<h1>Products</h1>
+@foreach (var product in Model)
+{
+    <div>
+        <h2>@product.Name</h2>
+        <img src="@product.ImageUrl" alt="@product.Name" />
+        <p>@product.Description</p>
+    </div>
+}
