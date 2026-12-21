@@ -1,8 +1,7 @@
 @{
     ViewData["Title"] = "Alster";
+    @model IEnumerable<Category>
 }
-
-@model IEnumerable<Category>
 
 <section class="hero">
     <img src="~/img/227577.jpeg" alt="Handgjorda trämodeller" />
@@ -23,7 +22,7 @@
         @foreach (var category in Model)
         {
             <article>
-                <a href="/product/Index/@category.CategoryId">
+                <a asp-controller="Product" asp-action="Index" asp-route-id="@category.CategoryId">
                     <img src="~/@category.ImageUrl1" alt="@category.Name" />
                 </a>
             </article>

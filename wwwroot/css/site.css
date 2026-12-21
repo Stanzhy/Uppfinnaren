@@ -112,7 +112,39 @@ section.hero p:last-of-type {
   padding-bottom: 3.5rem;
 }
 
-#alster-lista h2 {
+/* Brödsmulor ovanpå banderollen */
+section.hero > nav {
+  position: absolute;
+  top: 1.25rem;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+}
+
+section.hero > nav a {
+  color: #231f1c;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+section.hero > nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+section.hero > nav span:first-of-type {
+  color: #9b9288;
+}
+
+section.hero > nav span:last-of-type {
+  color: #4a433d;
+}
+
+#alster-lista > h2 {
   text-align: center;
   font-size: 1.15rem;
   font-weight: 700;
@@ -160,7 +192,7 @@ section.hero p:last-of-type {
   text-align: center;
 }
 
-#alster-lista article h3 {
+#alster-lista article h2 {
   font-size: 1.25rem;
   font-weight: 600;
   color: #231f1c;
@@ -225,8 +257,4 @@ section.hero p:last-of-type {
 
 #kontakt a:hover {
   color: #6e665e;
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }

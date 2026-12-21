@@ -1,11 +1,15 @@
-﻿@model IEnumerable<Product>
-
-@{
+﻿@{
     var category = ViewBag.Category as Category;
     ViewData["Title"] = category?.Name ?? "Alster";
+    @model IEnumerable<Product>
 }
 
 <section class="hero">
+    <nav class="container" aria-label="Breadcrumb">
+        <a asp-controller="Category" asp-action="Index">Alster</a>
+        <span aria-hidden="true">|</span>
+        <span>@(category?.Name ?? "Produkter")</span>
+    </nav>
     <img src="~/@(category?.ImageUrl2 ?? "img/227577.jpeg")" alt="@(category?.Name ?? "Alster")" />
     <div class="container">
         <div>
@@ -25,7 +29,7 @@
            <article>
                 <img src="~/@product.ImageUrl" alt="@product.Name" />
                 <div>
-                    <h3>@product.Name</h3>
+                    <h2>@product.Name</h2>
                     <p>@product.Description</p>
                 </div>
             </article>

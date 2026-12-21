@@ -1,4 +1,6 @@
 using System;
+using System.Diagnostics;
+
 using Microsoft.AspNetCore.Mvc;
 using Uppfinnaren.Models;
 
@@ -15,4 +17,13 @@ public class CategoryController : Controller
    {
       return View(_CategoryRepository.AllCategories);
    }
+
+   public IActionResult Error()
+   {
+      return View("Error", new ErrorViewModel
+      {
+         RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+      });
+   }
+
 }
