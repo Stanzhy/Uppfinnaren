@@ -1,32 +1,35 @@
 ﻿@{
-    ViewData["Title"] = "Alster";
+    var category = ViewBag.Category as Category;
+    ViewData["Title"] = category?.Name ?? "Alster";
+    @model IEnumerable<Product>
 }
 
-@model IEnumerable<Product>
-
 <section class="hero">
+    <nav class="container" aria-label="Breadcrumb">
+        <a asp-controller="Category" asp-action="Index">Alster</a>
+        <span aria-hidden="true">|</span>
+        <span>@(category?.Name ?? "Produkter")</span>
+    </nav>
+    <img src="~/@(category?.ImageUrl2 ?? "img/227577.jpeg")" alt="@(category?.Name ?? "Alster")" />
     <div class="container">
         <div>
             <p>Handgjorda trämodeller</p>
-            <h1>Skepp som väcker fantasin till liv</h1>
+            <h1>@(category?.Name ?? "Våra alster")</h1>
             <p>
-                Utforska vår samling av detaljrika träskepp.
+                @(category?.Beskrivning ?? "Utforska vår samling av detaljrika träskepp.")
             </p>
-            <a href="#alster-lista">UTFORSKA ALSTER &rarr;</a>
         </div>
     </div>
 </section>
 
 <section id="alster-lista" class="container">
-    <h2>VÅRA ALSTER</h2>
-
     <div>
         @foreach (var product in Model)
         {
-            <article>
+           <article>
                 <img src="~/@product.ImageUrl" alt="@product.Name" />
                 <div>
-                    <h3>@product.Name</h3>
+                    <h2>@product.Name</h2>
                     <p>@product.Description</p>
                 </div>
             </article>

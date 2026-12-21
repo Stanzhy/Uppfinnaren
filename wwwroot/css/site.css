@@ -49,17 +49,36 @@ header nav .nav-link:hover {
 
 /* Stor banderoll högst upp på sidan */
 section.hero {
-  background-image:
-    linear-gradient(90deg, rgba(249, 247, 244, 0.94) 10%, rgba(249, 247, 244, 0.651) 35%, rgba(249, 247, 244, 0) 60%),
-    url("../img/227577.jpeg");
-  background-size: cover;
-  background-position: center;
+  position: relative;
+  overflow: hidden;
   max-width: 1320px;
   margin: 0 auto;
   min-height: clamp(380px, 38vw, 560px);
   display: flex;
   align-items: center;
   padding: 3rem 0;
+}
+
+section.hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+section.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(249, 247, 244, 0.94) 10%, rgba(249, 247, 244, 0.651) 35%, rgba(249, 247, 244, 0) 60%);
+  z-index: 1;
+}
+
+section.hero > div {
+  position: relative;
+  z-index: 2;
 }
 
 section.hero > div > div {
@@ -84,24 +103,7 @@ section.hero p:last-of-type {
   font-size: 1rem;
   line-height: 1.6;
   color: #4a433d;
-  margin-bottom: 1.75rem;
-}
-
-section.hero a {
-  display: inline-block;
-  background-color: #2c2623;
-  color: #ffffff;
-  text-decoration: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-
-section.hero a:hover {
-  background-color: #433a35;
-  color: #ffffff;
+  margin-bottom: 0;
 }
 
 /* Sektion med alster */
@@ -110,7 +112,39 @@ section.hero a:hover {
   padding-bottom: 3.5rem;
 }
 
-#alster-lista h2 {
+/* Brödsmulor ovanpå banderollen */
+section.hero > nav {
+  position: absolute;
+  top: 1.25rem;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+}
+
+section.hero > nav a {
+  color: #231f1c;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+section.hero > nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+section.hero > nav span:first-of-type {
+  color: #9b9288;
+}
+
+section.hero > nav span:last-of-type {
+  color: #4a433d;
+}
+
+#alster-lista > h2 {
   text-align: center;
   font-size: 1.15rem;
   font-weight: 700;
@@ -148,9 +182,8 @@ section.hero a:hover {
 }
 
 #alster-lista article img {
-  height: 400px;
   width: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
 }
 
@@ -159,7 +192,7 @@ section.hero a:hover {
   text-align: center;
 }
 
-#alster-lista article h3 {
+#alster-lista article h2 {
   font-size: 1.25rem;
   font-weight: 600;
   color: #231f1c;
@@ -224,8 +257,4 @@ section.hero a:hover {
 
 #kontakt a:hover {
   color: #6e665e;
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }

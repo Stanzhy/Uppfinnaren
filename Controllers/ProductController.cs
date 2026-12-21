@@ -1,4 +1,5 @@
 using System;
+
 using Microsoft.AspNetCore.Mvc;
 using Uppfinnaren.Models;
 
@@ -6,14 +7,18 @@ namespace Uppfinnaren.Controllers;
 
 public class ProductController : Controller
 {
-   private readonly IProductRepository _productRepository;
-   public ProductController(IProductRepository productRepository)
+   private readonly IProductRepository _repository;
+   private readonly ICategoryRepository _categoryRepository;
+
+   public ProductController(IProductRepository repository, ICategoryRepository categoryRepository)
    {
-      _productRepository = productRepository;
-   }
-   public IActionResult Index()
-   {
-      return View(_productRepository.AllProducts);
+      _repository = repository;
+      _categoryRepository = categoryRepository;
    }
 
+   public IActionResult Index(int Id)
+   {
+      ViewBag.Category = _categoryRepository.GetCategoryById(Id);
+      return View(_repository.GetProductsByCategory(Id));
+   }
 }

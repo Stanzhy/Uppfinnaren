@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Alster";
+    @model IEnumerable<Category>
+}
+
+<section class="hero">
+    <img src="~/img/227577.jpeg" alt="Handgjorda trämodeller" />
+    <div class="container">
+        <div>
+            <p>Handgjorda trämodeller</p>
+            <h1>Skepp som väcker fantasin till liv</h1>
+            <p>
+                Utforska vår samling av handsnidade skeppsmodeller där varje detalj berättar en historia.
+            </p>
+        </div>
+    </div>
+</section>
+<section id="alster-lista" class="container">
+    <h2>VÅRA KATEGORIER</h2>
+
+    <div>
+        @foreach (var category in Model)
+        {
+            <article>
+                <a asp-controller="Product" asp-action="Index" asp-route-id="@category.CategoryId">
+                    <img src="~/@category.ImageUrl1" alt="@category.Name" />
+                </a>
+            </article>
+        }
+    </div>
+</section>

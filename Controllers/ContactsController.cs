@@ -5,7 +5,7 @@ namespace Uppfinnaren.Controllers;
 
 public class ContactsController : Controller
 {
-public IActionResult Index()
+   public IActionResult Index()
    {
       return View();
    }
